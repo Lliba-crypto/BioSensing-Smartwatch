@@ -1,0 +1,33 @@
+# PART A: BPM Accuracy Benchmark (Record 5 samples per state)
+Test_State,Sample_No,Watch_Avg_BPM,Reference_BPM,Error_Abs_BPM,Notes
+Resting_Still,1,,,,
+Resting_Still,2,,,,
+Resting_Still,3,,,,
+Resting_Still,4,,,,
+Resting_Still,5,,,,
+Slow_Deep_Breathing,1,,,,
+Slow_Deep_Breathing,2,,,,
+Slow_Deep_Breathing,3,,,,
+Slow_Deep_Breathing,4,,,,
+Slow_Deep_Breathing,5,,,,
+Post_Light_Movement,1,,,,
+Post_Light_Movement,2,,,,
+Post_Light_Movement,3,,,,
+Post_Light_Movement,4,,,,
+Post_Light_Movement,5,,,,
+
+# PART B: ET2040E Multimeter (VOM) Circuit Measurements (400 mAh Li-Po)
+Metric,Condition,Measured_Value,Unit,Expected_Target
+ESP32_5V_Rail,Idle_Tracking,,V,3.7 - 4.2 V
+ESP32_5V_Rail,Motor_Vibrating_TEST_RUNG,,V,No severe sag
+ESP32_3V3_Rail,Idle_Tracking,,V,~3.30 V
+ESP32_3V3_Rail,Motor_Vibrating_TEST_RUNG,,V,~3.30 V (drop < 0.05 V)
+Supply_Current_I_avg,Tracking_WiFi_Active,,mA,~55 - 85 mA
+Supply_Current_I_peak,Motor_Vibrating_TEST_RUNG,,mA,+60 - 80 mA above idle
+Estimated_Runtime,400mAh_x_0.85_div_I_avg,,hours,Calculated from measured I_avg
+
+# PART C: Smart Alarm 3-Scenario Verification Log
+Scenario,Base_BPM_Set,Total_Min,Window_Min,Observed_Stage,Motor_Action,Pass_Fail
+1_Hold_Deep_Sleep,88,2,1,Deep (N3),HOLD (PWM = 0),
+2_Optimal_Early_Wake,88,2,1,Light/REM,WAKE (PWM 100->255),
+3_Hard_Limit_Failsafe,88,2,1,Deep (N3) at 0s,WAKE (Forced at 0s),
